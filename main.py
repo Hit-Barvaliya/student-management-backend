@@ -36,5 +36,25 @@ def get_all_students():
             "course": row[2]
         })
 
+    cursor.close()
     return result
 
+@app.get("/students/{id}")
+def get_single_student(id: int):
+
+    # sum = id + 2  ==> provide error becasue of 2 without "id: int"(called data-validation)
+
+
+    print(id)
+
+    cursor = connection.cursor()
+    cursor.execute("SELECT * FROM students WHERE id=%s",(id,))
+    row = cursor.fetchone()
+
+    cursor.close()
+
+    return {
+        "id": row[0],
+        "name": row[1],
+        "course": row[2]
+    }
