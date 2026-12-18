@@ -48,7 +48,7 @@ def get_single_student(id: int):
     print(id)
 
     cursor = connection.cursor()
-    cursor.execute("SELECT * FROM students WHERE id=%s",(id,))
+    cursor.execute("SELECT * FROM students WHERE id=%s",(id,))  # -> write printf statement like C language structure
     row = cursor.fetchone()
 
     cursor.close()
@@ -58,3 +58,6 @@ def get_single_student(id: int):
         "name": row[1],
         "course": row[2]
     }
+
+
+
